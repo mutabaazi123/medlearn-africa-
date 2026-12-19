@@ -186,6 +186,38 @@ footer{background:#102f3a;color:#c9dada;padding:25px;text-align:center;font-size
     <p id="accountMsg" class="muted"></p>
   </div>
 </section>
+  <section id="resetPassword" class="panel">
+  <div class="card formbox" style="max-width:520px;margin:35px auto;padding:30px 24px;">
+    <h2>Create a New Password</h2>
+    <p class="muted">Enter your new password below.</p>
+
+    <form id="newPasswordForm">
+      <label>New password</label>
+      <input
+        type="password"
+        id="newPassword"
+        required
+        minlength="8"
+        placeholder="At least 8 characters"
+      >
+
+      <label>Confirm new password</label>
+      <input
+        type="password"
+        id="confirmNewPassword"
+        required
+        minlength="8"
+        placeholder="Enter password again"
+      >
+
+      <button class="btn" type="submit">
+        Update Password
+      </button>
+    </form>
+
+    <p id="resetPasswordMsg" class="muted"></p>
+  </div>
+  </section>
 </main>
 <footer>© 2026 MedLearn Africa · Prototype concept · Educational content requires clinical review before publication.</footer>
 <script>
@@ -269,7 +301,40 @@ document.getElementById("forgotPasswordBtn").addEventListener("click", async () 
     msg.textContent = "Check your email for the password reset link.";
   }
 });
-    
+    // Detect a password recovery session
+medlearnDB.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    go("resetPassword");
+  }
+});
+
+// Handle the new password form
+document.getElementById("newPasswordForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const msg = document.getElementById("resetPasswordMsg");
+  const password = document.getElementById("newPassword").value;
+  const confirmPassword = document.getElementById("confirmNewPassword").value;
+
+  if (password !== confirmPassword) {
+    msg.textContent = "Passwords do not match.";
+    return;
+  }
+
+  msg.textContent = "Updating your password...";
+
+  const { error } = await medlearnDB.auth.updateUser({
+    password: password
+  });
+
+  if (error) {
+    msg.textContent = "Password update failed: " + error.message;
+  } else {
+    msg.textContent = "Password updated successfully! You can now sign in.";
+    document.getElementById("newPasswordForm").reset();
+  }
+});
   </script>.
 </body>
 </html>
+                                                                                                                                                                                                                                                                            
