@@ -221,7 +221,9 @@ if ("serviceWorker" in navigator) {
       SUPABASE_KEY
       );
     console.log("MedLearn Africa Supabase initialized");
-    document.getElementById("registerForm").addEventListener("submit", async (event) => { event.preventDefault(); const msg = document.getElementById("accountMsg"); msg.textContent = "Registration button is working"; const {data,error} = await medlearnDB.auth.signUp({email:document.getElementById("regEmail").value.trim(),password:document.getElementById("regPassword").value,options:{data:{full_name:document.getElementById("regName").value.trim(),country:document.getElementById("regCountry").value,programme:document.getElementById("regProgram").value}}}); if(error){msg.textContent = "Registration failed: " + error.message;} else if(data.session){msg.textContent = "Account created successfully!";} else {msg.textContent = "Account created. Please check your email for a confirmation link.";} });
+    document.getElementById("registerForm").addEventListener("submit", async (event) => { event.preventDefault(); const msg = document.getElementById("accountMsg"); msg.textContent = "Registration button is working"; const {data,error} = await medlearnDB.auth.signUp({email:document.getElementById("regEmail").value.trim(),password:document.getElementById("regPassword").value,options:{
+  emailRedirectTo:"https://mutabaazi123.github.io/medlearn-africa-/",
+  data:{full_name:document.getElementById("regName").value.trim(),country:document.getElementById("regCountry").value,programme:document.getElementById("regProgram").value}}}); if(error){msg.textContent = "Registration failed: " + error.message;} else if(data.session){msg.textContent = "Account created successfully!";} else {msg.textContent = "Account created. Please check your email for a confirmation link.";} });
     
 // STUDENT SIGN IN
 document.getElementById("signInForm").addEventListener("submit", async (event) => {
