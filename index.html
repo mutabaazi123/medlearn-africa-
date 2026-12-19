@@ -257,7 +257,9 @@ document.getElementById("forgotPasswordBtn").addEventListener("click", async () 
 
   msg.textContent = "Sending password reset email...";
 
-  const { error } = await medlearnDB.auth.resetPasswordForEmail(email);
+  const {error}=await medlearnDB.auth.resetPasswordForEmail(email,{
+  redirectTo:"https://mutabaazi123.github.io/medlearn-africa-/"
+});
 
   if (error) {
     msg.textContent = "Password reset failed: " + error.message;
