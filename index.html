@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MedLearn Africa — Learn. Practise. Excel.</title>
+<style>
+:root{--navy:#123b4a;--teal:#087f8c;--mint:#e8f6f4;--ink:#172b35;--muted:#637782;--line:#dce7e9;--bg:#f5f8f9;--white:#fff;--gold:#f1b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:var(--navy);color:white;padding:15px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:5}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.5px}.brand span{color:#6ed1c7}.tag{font-size:11px;color:#c7e5e5;letter-spacing:1.2px;text-transform:uppercase}
+nav{display:flex;gap:7px;flex-wrap:wrap}nav button{background:transparent;color:#e9f5f5;border:0;padding:9px 12px;border-radius:9px;cursor:pointer;font-weight:600}nav button.active,nav button:hover{background:#ffffff20}
+.wrap{max-width:1160px;margin:auto;padding:28px 20px 60px}.hero{background:linear-gradient(120deg,#123b4a,#087f8c);color:white;border-radius:22px;padding:36px;display:grid;grid-template-columns:1.5fr 1fr;gap:25px;align-items:center;overflow:hidden}
+.eyebrow{color:#9ce5dc;text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:1.5px}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:12px 0}.hero p{color:#d8eeee;max-width:600px}.hero-art{background:#ffffff14;border:1px solid #ffffff30;border-radius:18px;padding:22px;text-align:center}.hero-art .big{font-size:65px}.hero-art strong{display:block;font-size:18px}.hero-art small{color:#d8eeee}
+.btn{border:0;border-radius:10px;padding:11px 16px;background:var(--teal);color:white;font-weight:750;cursor:pointer}.btn.light{background:white;color:var(--navy)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--navy)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:20px 0}.stat,.card{background:white;border:1px solid var(--line);border-radius:15px;padding:18px}.stat b{font-size:24px;color:var(--teal);display:block}.stat span,.muted{color:var(--muted);font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{margin:0;font-size:23px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#8bc9c7}.tile .ico{font-size:26px}.tile h3{margin:9px 0 4px}.tile p{margin:0;color:var(--muted);font-size:13px}.pill{display:inline-block;background:var(--mint);color:#086b72;border-radius:30px;padding:4px 9px;font-size:11px;font-weight:800}
+.panel{display:none}.panel.show{display:block}.lesson{display:grid;grid-template-columns:230px 1fr;gap:16px}.side button{display:block;width:100%;text-align:left;margin:4px 0;background:white;border:1px solid var(--line);padding:11px;border-radius:9px;cursor:pointer;color:var(--ink)}.side button.active{background:var(--mint);border-color:#91ceca;color:#075e66;font-weight:700}
+.note h3{margin-top:0}.note h4{margin-bottom:4px;color:var(--teal)}.note p{margin-top:4px}.question{font-size:17px;font-weight:700}.answers{display:grid;gap:9px;margin:15px 0}.answers button{text-align:left;background:white;border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer}.answers button.selected{border-color:var(--teal);background:var(--mint)}.feedback{padding:12px;border-radius:10px;margin-top:12px;display:none}.feedback.show{display:block}.good{background:#e9f7ef;color:#17633b}.bad{background:#fff2e9;color:#8b461d}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:5px 0 12px;font:inherit}label{font-size:13px;font-weight:700}.formbox{max-width:480px}
+footer{background:#102f3a;color:#c9dada;padding:25px;text-align:center;font-size:12px}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;padding:25px}.hero-art{display:none}.grid{grid-template-columns:1fr 1fr}.lesson{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:6px}.side button{min-width:150px}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:20px}}
+@media(max-width:470px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.stats{grid-template-columns:1fr 1fr 1fr}.hero h1{font-size:32px}nav button{padding:7px 9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">MedLearn <span>Africa</span></div><div class="tag">Learn. Practise. Excel.</div><div class="tag">English · Français · Kiswahili planned</div></div>
+  <nav>
+    <button class="active" data-tab="home">Home</button>
+<button data-tab="notes">Study notes</button>
+<button data-tab="quiz">MCQs</button>
+<button data-tab="osce">OSCE</button>
+<button data-tab="cases">Case studies</button>
+<button data-tab="signin">Sign in</button>
+<button data-tab="account">Create account</button>
+  </nav>
+</header>
+<main class="wrap">
+<section id="home" class="panel show">
+  <div class="hero">
+    <div><div class="eyebrow">Medical learning, built for Africa</div><h1>Build knowledge.<br>Grow clinical confidence.</h1><p>Study smarter with clear medical notes, practice questions, OSCE checklists and clinical cases — in one student-friendly learning space.</p><button class="btn light" onclick="go('notes')">Explore learning resources</button></div>
+    <div class="hero-art"><div class="big">🩺</div><strong>Your medical study companion</strong><small>Accessible on phone, tablet and computer</small></div>
+  </div>
+  <div class="stats"><div class="stat"><b>4</b><span>Learning areas</span></div><div class="stat"><b>24/7</b><span>Learn at your pace</span></div><div class="stat"><b>Africa</b><span>Our community vision</span></div></div>
+  <div class="section-head"><h2>Explore the platform</h2><span class="muted">Choose where to begin</span></div>
+  <div class="grid">
+    <div class="tile" onclick="go('notes')"><div class="ico">📚</div><h3>Study notes</h3><p>Concise topic summaries organised by subject.</p></div>
+    <div class="tile" onclick="go('quiz')"><div class="ico">🧠</div><h3>MCQ practice</h3><p>Test your knowledge and read explanations.</p></div>
+    <div class="tile" onclick="go('osce')"><div class="ico">🩺</div><h3>OSCE preparation</h3><p>Practise structured clinical stations.</p></div>
+    <div class="tile" onclick="go('cases')"><div class="ico">📋</div><h3>Clinical cases</h3><p>Develop clinical reasoning step by step.</p></div>
+    <div class="tile" onclick="go('account')"><div class="ico">👤</div><h3>Student account</h3><p>Account experience preview.</p></div>
+    <div class="tile"><div class="ico">🌍</div><h3>African learning</h3><p>Designed to grow across African countries.</p></div>
+  </div>
+</section>
+<section id="notes" class="panel">
+  <div class="section-head"><h2>Study notes</h2><span class="pill">Sample content</span></div>
+  <div class="lesson"><div class="side" id="topics">
+    <button class="active" onclick="showNote('sam',this)">Severe acute malnutrition</button>
+    <button onclick="showNote('asthma',this)">Childhood asthma</button>
+    <button onclick="showNote('hf',this)">Heart failure</button>
+  </div><article class="card note" id="noteBody"></article></div>
+</section>
+<section id="quiz" class="panel">
+  <div class="section-head"><h2>MCQ practice</h2><span class="pill">Instant feedback</span></div>
+  <div class="card">
+    <div class="muted" id="qcount">Question 1 of 3 · Paediatrics</div><p class="question" id="question"></p><div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div><button class="btn" id="next" onclick="nextQ()" disabled>Next question</button>
+  </div>
+</section>
+<section id="osce" class="panel">
+  <div class="section-head"><h2>OSCE preparation</h2><span class="pill">Station preview</span></div>
+  <div class="card"><h3>Station: Assess a child with respiratory distress</h3><p class="muted">Practice checklist — educational use only.</p>
+  <label><input type="checkbox"> Introduce yourself, confirm patient identity and obtain consent.</label>
+  <label><input type="checkbox"> Assess airway, breathing and circulation (ABCDE).</label>
+  <label><input type="checkbox"> Assess respiratory rate, oxygen saturation and work of breathing.</label>
+  <label><input type="checkbox"> Look for chest indrawing, grunting, cyanosis and altered consciousness.</label>
+  <label><input type="checkbox"> State appropriate investigations and initial management.</label>
+  <label><input type="checkbox"> Summarise findings and communicate a safe plan.</label>
+  <p class="muted">A real OSCE checklist should be reviewed against the relevant curriculum and current local clinical guidance.</p></div>
+</section>
+<section id="cases" class="panel">
+  <div class="section-head"><h2>Clinical case studies</h2><span class="pill">Reasoning practice</span></div>
+  <div class="card"><h3>Case: A child with cough and fast breathing</h3><p>A young child presents with cough and difficulty breathing. Your task is to organise an assessment before deciding on a diagnosis.</p>
+  <h4>Think through these steps</h4><ol><li>What additional history would you obtain?</li><li>Which danger signs would you assess immediately?</li><li>What examination findings would help narrow the differential?</li><li>Which investigations, if any, are appropriate?</li><li>How would you determine severity and the need for referral?</li></ol>
+  <p class="muted">This is a learning scenario, not patient-specific medical advice. Management must follow current national guidelines and qualified supervision.</p></div>
+</section>
+  
+<section id="signin" class="panel">
+  <div class="card formbox" style="max-width:520px;margin:35px auto;text-align:center;padding:30px 24px;">
+
+    <div style="font-size:55px;background:#e8f6f4;width:90px;height:90px;border-radius:50%;margin:0 auto 15px;display:grid;place-items:center;">
+      🩺
+    </div>
+
+    <h1 style="margin:5px 0;font-size:32px;">Welcome Back!</h1>
+
+    <p class="muted" style="font-size:15px;margin-bottom:25px;">
+      Sign in to access your learning resources and track your progress.
+    </p>
+
+    <form id="signInForm" style="text-align:left;">
+
+      <label>Email address</label>
+      <input type="email" id="loginEmail" required placeholder="Enter your email address">
+
+      <label>Password</label>
+      <input type="password" id="loginPassword" required placeholder="Enter your password">
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 20px;">
+        <label style="display:flex;align-items:center;gap:7px;">
+          <input type="checkbox" id="rememberMe" style="width:auto;margin:0;">
+          Remember me
+        </label>
+
+        <button type="button" id="forgotPasswordBtn" class="btn outline">
+          Forgot password?
+        </button>
+      </div>
+
+      <button type="submit" class="btn" style="width:100%;padding:15px;">
+        Sign In
+      </button>
+
+    </form>
+
+    <p style="margin-top:25px;">
+      Don't have an account?
+      <button type="button" class="btn outline" onclick="go('account')">
+        Sign Up
+      </button>
+    </p>
+
+    <p id="signInMsg" class="muted"></p>
+
+  </div>
+</section>
+
+<section id="account" class="panel">
+  <div class="section-head">
+    <h2>Student account</h2>
+    <span class="pill">MedLearn Africa</span>
+  </div>
+
+  <div class="card formbox">
+    <h3>Create your learning profile</h3>
+    <p class="muted">Register to access medical learning resources across Africa.</p>
+
+    <form id="registerForm">
+      <label>Full name</label>
+      <input id="regName" name="full_name" required placeholder="Your name">
+
+      <label>Email address</label>
+      <input type="email" id="regEmail" name="email" required placeholder="you@example.com">
+
+      <label>Password</label>
+      <input type="password" id="regPassword" required minlength="8" placeholder="At least 8 characters">
+
+      <label>Country</label>
+      <select id="regCountry" name="country" required>
+        <option value="Uganda">Uganda</option>
+        <option value="Kenya">Kenya</option>
+        <option value="Tanzania">Tanzania</option>
+        <option value="Rwanda">Rwanda</option>
+        <option value="Nigeria">Nigeria</option>
+        <option value="Ghana">Ghana</option>
+        <option value="Other African country">Other African country</option>
+      </select>
+
+      <label>Programme</label>
+      <select id="regProgram" name="programme" required>
+        <option value="Clinical Medicine">Clinical Medicine</option>
+        <option value="Medicine and Surgery">Medicine and Surgery</option>
+        <option value="Nursing">Nursing</option>
+        <option value="Midwifery">Midwifery</option>
+        <option value="Pharmacy">Pharmacy</option>
+        <option value="Other health programme">Other health programme</option>
+      </select>
+
+      <button class="btn" type="submit">Create Account</button>
+    </form>
+
+    <p id="accountMsg" class="muted"></p>
+  </div>
+</section>
+</main>
+<footer>© 2026 MedLearn Africa · Prototype concept · Educational content requires clinical review before publication.</footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function go(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='notes'&&!document.getElementById('noteBody').dataset.loaded){showNote('sam',document.querySelector('#topics button'));}}
+tabs.forEach(b=>b.addEventListener('click',()=>go(b.dataset.tab)));
+const notes={
+sam:`<h3>Severe acute malnutrition (SAM)</h3><p><b>Definition:</b> In children aged 6–59 months, SAM is identified by severe wasting (weight-for-height/length z-score below −3), MUAC below 115 mm, or bilateral pitting oedema.</p><h4>Assessment</h4><p>Assess appetite, danger signs, hydration, temperature, glucose risk, infection and bilateral oedema. Check for medical complications and perform an appetite test according to the applicable protocol.</p><h4>Management principles</h4><p>Uncomplicated cases may be managed through an appropriate outpatient therapeutic programme. Complicated SAM requires inpatient stabilisation and careful, protocol-based treatment.</p><p class="muted">Use current national/WHO guidance for exact criteria, feeding regimens, fluids and medicines.</p>`,
+asthma:`<h3>Childhood asthma</h3><h4>Typical features</h4><p>Recurrent wheeze, cough, breathlessness and chest tightness that vary over time and in intensity. Symptoms may worsen at night, with exercise or during viral infections.</p><h4>Assessment</h4><p>Assess severity, oxygen saturation, ability to speak or feed, work of breathing, air entry and response to reliever treatment. Consider alternative diagnoses.</p><h4>Long-term care</h4><p>Use an age-appropriate, guideline-based inhaled treatment plan, check inhaler technique, address triggers and arrange follow-up.</p>`,
+hf:`<h3>Heart failure</h3><h4>Clinical features</h4><p>Possible features include breathlessness, orthopnoea, fatigue, peripheral oedema, raised jugular venous pressure and pulmonary crackles.</p><h4>Assessment</h4><p>Assess haemodynamic stability and oxygenation. Investigations may include ECG, chest X-ray, echocardiography, full blood count, renal function and electrolytes.</p><h4>Management principles</h4><p>Treat the underlying cause, relieve congestion when present, and use evidence-based therapy appropriate to the heart-failure phenotype and patient status.</p>`
+};
+function showNote(key,btn){document.querySelectorAll('#topics button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');document.getElementById('noteBody').innerHTML=notes[key];document.getElementById('noteBody').dataset.loaded='1';}
+const qs=[
+{q:'Which measurement can identify severe wasting in a child aged 6–59 months?',a:['MUAC below 115 mm','Head circumference above 50 cm','Height above the 97th centile','Temperature below 36°C'],c:0,e:'A MUAC below 115 mm is one criterion for severe acute malnutrition in children aged 6–59 months.'},
+{q:'Which is an important first step when assessing a child with respiratory distress?',a:['Start with a detailed dietary history','Assess airway, breathing and circulation','Request CT imaging immediately','Give antibiotics before assessment'],c:1,e:'Use an ABCDE approach to identify and address immediate threats.'},
+{q:'Which investigation directly evaluates cardiac structure and function?',a:['Urinalysis','Echocardiography','Stool microscopy','Peak flow measurement'],c:1,e:'Echocardiography evaluates cardiac structure and function.'}
+];let qi=0,chosen=null;
+function renderQ(){chosen=null;let q=qs[qi];document.getElementById('qcount').textContent=`Question ${qi+1} of ${qs.length} · Clinical sciences`;document.getElementById('question').textContent=q.q;let box=document.getElementById('answers');box.innerHTML='';q.a.forEach((a,i)=>{let b=document.createElement('button');b.textContent=String.fromCharCode(65+i)+'. '+a;b.onclick=()=>answer(i);box.appendChild(b)});let f=document.getElementById('feedback');f.className='feedback';f.textContent='';document.getElementById('next').disabled=true;document.getElementById('next').textContent=qi===qs.length-1?'Restart quiz':'Next question'}
+function answer(i){if(chosen!==null)return;chosen=i;let q=qs[qi],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('selected')});let f=document.getElementById('feedback');f.textContent=(i===q.c?'Correct. ':'Not quite. ')+q.e;f.className='feedback show '+(i===q.c?'good':'bad');document.getElementById('next').disabled=false}
+function nextQ(){qi=(qi+1)%qs.length;renderQ()}renderQ();showNote('sam',document.querySelector('#topics button'));
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(console.error));
+}
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = "https://hhepqxjccthxmuzzwrox.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_jcS66NDSRY1BYWjtek9IcA_XrBTytEd";
+    const medlearnDB = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+      );
+    console.log("MedLearn Africa Supabase initialized");
+    document.getElementById("registerForm").addEventListener("submit", async (event) => { event.preventDefault(); const msg = document.getElementById("accountMsg"); msg.textContent = "Registration button is working"; const {data,error} = await medlearnDB.auth.signUp({email:document.getElementById("regEmail").value.trim(),password:document.getElementById("regPassword").value,options:{data:{full_name:document.getElementById("regName").value.trim(),country:document.getElementById("regCountry").value,programme:document.getElementById("regProgram").value}}}); if(error){msg.textContent = "Registration failed: " + error.message;} else if(data.session){msg.textContent = "Account created successfully!";} else {msg.textContent = "Account created. Please check your email for a confirmation link.";} });
+    
+// STUDENT SIGN IN
+document.getElementById("signInForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const msg = document.getElementById("signInMsg");
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  msg.textContent = "Signing in...";
+
+  const { data, error } = await medlearnDB.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    msg.textContent = "Sign in failed: " + error.message;
+  } else {
+    msg.textContent = "Welcome back! Sign in successful.";
+  }
+});
+
+// FORGOT PASSWORD
+document.getElementById("forgotPasswordBtn").addEventListener("click", async () => {
+  const email = document.getElementById("loginEmail").value.trim();
+  const msg = document.getElementById("signInMsg");
+
+  if (!email) {
+    msg.textContent = "Please enter your email address first.";
+    return;
+  }
+
+  msg.textContent = "Sending password reset email...";
+
+  const { error } = await medlearnDB.auth.resetPasswordForEmail(email);
+
+  if (error) {
+    msg.textContent = "Password reset failed: " + error.message;
+  } else {
+    msg.textContent = "Check your email for the password reset link.";
+  }
+});
+    
+  </script>.
+</body>
+</html>
